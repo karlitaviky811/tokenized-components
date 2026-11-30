@@ -4,12 +4,18 @@
 
 .lib-icon-btn {
   --mat-icon-button-icon-color: var(--color-icon-buttons-color-standard-enabled-icon-button-icon-color, #434749);
-  --mat-icon-button-state-layer-color: var(--color-icon-buttons-color-standard-hovered-icon-button-hovered-state-layer-color, #434749);
+  --mat-icon-button-state-layer-color: var(--color-icon-buttons-color-standard-enabled-icon-button-icon-color, #434749);
   --mat-icon-button-ripple-color: var(--color-icon-buttons-color-standard-pressed-icon-button-outlined-pressed-ripple-color, #4347491a);
+  /* Los tokens *-state-layer-opacity del CDN salen en rem (0.5rem=8, 0.625rem=10), inválidos para CSS opacity */
   --mat-icon-button-hover-state-layer-opacity: 0.08;
-  --mat-icon-button-focus-state-layer-opacity: 0.08;
+  --mat-icon-button-focus-state-layer-opacity: 0.10;
   --mat-icon-button-pressed-state-layer-opacity: 0.10;
-  --mat-icon-button-disabled-icon-color: var(--color-icon-buttons-color-standard-disabled-icon-button-disabled-icon-color, #181c1e);
+  --mat-icon-button-disabled-icon-color: color-mix(
+    in srgb,
+    var(--color-icon-buttons-color-standard-disabled-icon-button-disabled-icon-color, #181c1e) 38%,
+    transparent
+  );
+  --mat-focus-indicator-display: none;
 }
 
 .lib-icon-btn.lib-icon-btn {
@@ -45,21 +51,21 @@
 
 .lib-icon-btn--variant-filled {
   --mat-icon-button-icon-color: var(--color-icon-buttons-color-filled-enabled-icon-button-filled-icon-color, #ffffff);
-  --mat-icon-button-state-layer-color: var(--color-icon-buttons-color-filled-hovered-icon-button-filled-hovered-state-layer-color, #ffffff);
+  --mat-icon-button-state-layer-color: var(--color-icon-buttons-color-filled-enabled-icon-button-filled-icon-color, #ffffff);
   --mat-icon-button-ripple-color: var(--color-icon-buttons-color-filled-pressed-icon-button-filled-pressed-ripple-color, #ffffff1a);
   background-color: var(--color-icon-buttons-color-filled-enabled-icon-button-filled-container-color, #e42313);
 }
 
 .lib-icon-btn--variant-tonal {
   --mat-icon-button-icon-color: var(--color-icon-buttons-color-tonal-enabled-icon-button-tonal-icon-color, #434749);
-  --mat-icon-button-state-layer-color: var(--color-icon-buttons-color-tonal-hovered-icon-button-tonal-hovered-state-layer-color, #434749);
+  --mat-icon-button-state-layer-color: var(--color-icon-buttons-color-tonal-enabled-icon-button-tonal-icon-color, #434749);
   --mat-icon-button-ripple-color: var(--color-icon-buttons-color-tonal-pressed-icon-button-tonal-pressed-ripple-color, #4347491a);
   background-color: var(--color-icon-buttons-color-tonal-enabled-icon-button-tonal-container-color, #e0e3e5);
 }
 
 .lib-icon-btn--variant-outlined {
   --mat-icon-button-icon-color: var(--color-icon-buttons-color-outlined-enabled-icon-button-outlined-icon-color, #434749);
-  --mat-icon-button-state-layer-color: var(--color-icon-buttons-color-outlined-hovered-icon-button-outlined-hovered-state-layer-color, #434749);
+  --mat-icon-button-state-layer-color: var(--color-icon-buttons-color-outlined-enabled-icon-button-outlined-icon-color, #434749);
   --mat-icon-button-ripple-color: var(--color-icon-buttons-color-outlined-pressed-icon-button-outlined-pressed-ripple-color, #4347491a);
   background-color: transparent;
   border: var(--lib-icon-btn-outline-width, 0.0625rem) solid
@@ -67,12 +73,14 @@
 }
 
 .lib-icon-btn--variant-standard {
+  --mat-icon-button-focus-state-layer-opacity: 0.08;
   background-color: transparent;
 }
 
 .lib-icon-btn--variant-action {
   --mat-icon-button-icon-color: var(--color-icon-buttons-color-action-enabled-icon-button-icon-color, #e42313);
-  --mat-icon-button-state-layer-color: var(--color-icon-buttons-color-action-hovered-icon-button-hovered-state-layer-color, #e42313);
+  --mat-icon-button-state-layer-color: var(--color-icon-buttons-color-action-enabled-icon-button-icon-color, #e42313);
+  --mat-icon-button-focus-state-layer-opacity: 0.08;
   --mat-icon-button-ripple-color: var(--color-icon-buttons-color-action-pressed-icon-button-outlined-pressed-ripple-color, #e423131a);
   background-color: transparent;
 }
@@ -196,23 +204,43 @@
 
 /* ── Shape — round ─────────────────────────────────────────────────────── */
 /* Uses height/2 so non-square (wide/narrow) buttons get a true pill shape,
-   not the elliptical result that border-radius:50% produces. */
+   not the elliptical result that border-radius:50% produces.
+   Setting --mat-icon-button-container-shape keeps .mat-mdc-button-persistent-ripple
+   synced with the button's shape across round, square, and pressed states. */
 
 .lib-icon-btn--shape-round {
-  border-radius: calc(var(--lib-icon-btn-height, 2rem) / 2);
+  --mat-icon-button-container-shape: calc(var(--lib-icon-btn-height, 2rem) / 2);
 }
 
 
 /* ── Shape — square ────────────────────────────────────────────────────── */
 
-.lib-icon-btn--shape-square.lib-icon-btn--xsmall  { border-radius: var(--icon-buttons-size-xsmall-icon-button-xsmall-container-shape-square,  0.75rem); }
-.lib-icon-btn--shape-square.lib-icon-btn--small   { border-radius: var(--icon-buttons-size-small-icon-button-small-container-shape-square,    0.75rem); }
-.lib-icon-btn--shape-square.lib-icon-btn--medium  { border-radius: var(--icon-buttons-size-medium-icon-button-medium-container-shape-square,   1rem);    }
-.lib-icon-btn--shape-square.lib-icon-btn--large   { border-radius: var(--icon-buttons-size-large-icon-button-large-container-shape-square,     1.75rem); }
-.lib-icon-btn--shape-square.lib-icon-btn--xlarge  { border-radius: var(--icon-buttons-size-xlarge-icon-button-xlarge-container-shape-square,   1.75rem); }
+.lib-icon-btn--shape-square.lib-icon-btn--xsmall  { --mat-icon-button-container-shape: var(--icon-buttons-size-xsmall-icon-button-xsmall-container-shape-square,  0.75rem); }
+.lib-icon-btn--shape-square.lib-icon-btn--small   { --mat-icon-button-container-shape: var(--icon-buttons-size-small-icon-button-small-container-shape-square,    0.75rem); }
+.lib-icon-btn--shape-square.lib-icon-btn--medium  { --mat-icon-button-container-shape: var(--icon-buttons-size-medium-icon-button-medium-container-shape-square,   1rem);    }
+.lib-icon-btn--shape-square.lib-icon-btn--large   { --mat-icon-button-container-shape: var(--icon-buttons-size-large-icon-button-large-container-shape-square,     1.75rem); }
+.lib-icon-btn--shape-square.lib-icon-btn--xlarge  { --mat-icon-button-container-shape: var(--icon-buttons-size-xlarge-icon-button-xlarge-container-shape-square,   1.75rem); }
+
+
+/* ── Focus ─────────────────────────────────────────────────────────────── */
+
+.lib-icon-btn:focus-visible {
+  outline: var(--icon-buttons-icon-button-enabled-icon-button-focus-indicator-thickness, 0.1875rem)
+    solid var(--color-icon-buttons-icon-button-enabled-icon-button-focus-indicator-color, #5b5f61);
+  outline-offset: var(--icon-buttons-icon-button-enabled-icon-button-focus-indicator-offset, 0.125rem);
+}
 
 
 /* ── Disabled ──────────────────────────────────────────────────────────── */
+
+/* Tokens disabled-container del CDN ya traen 10% alpha (#181c1e1a); sin color-mix para evitar doble opacidad */
+.lib-icon-btn--variant-filled:disabled {
+  background-color: var(--color-icon-buttons-color-filled-disabled-icon-button-filled-disabled-container-color, rgba(24, 28, 30, 0.1));
+}
+
+.lib-icon-btn--variant-tonal:disabled {
+  background-color: var(--color-icon-buttons-color-tonal-disabled-icon-button-tonal-disabled-container-color, rgba(24, 28, 30, 0.1));
+}
 
 .lib-icon-btn--variant-outlined:disabled,
 .lib-icon-btn--variant-standard:disabled,
@@ -225,11 +253,12 @@
 
 .lib-icon-btn {
   overflow: hidden;
+  border-radius: var(--mat-icon-button-container-shape);
   transition: border-radius 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .lib-icon-btn.lib-icon-btn--pressed:not([disabled]) {
-  border-radius: var(--lib-icon-btn-pressed-radius, 0.5rem);
+  --mat-icon-button-container-shape: var(--lib-icon-btn-pressed-radius, 0.5rem);
 }
 
 .lib-icon-btn.lib-icon-btn--xsmall { --lib-icon-btn-pressed-radius: var(--icon-buttons-size-xsmall-icon-button-xsmall-shape-pressed-morph, 0.5rem);  }
@@ -237,3 +266,9 @@
 .lib-icon-btn.lib-icon-btn--medium { --lib-icon-btn-pressed-radius: var(--icon-buttons-size-medium-icon-button-medium-shape-pressed-morph,  0.75rem); }
 .lib-icon-btn.lib-icon-btn--large  { --lib-icon-btn-pressed-radius: var(--icon-buttons-size-large-icon-button-large-shape-pressed-morph,    1rem);    }
 .lib-icon-btn.lib-icon-btn--xlarge { --lib-icon-btn-pressed-radius: var(--icon-buttons-size-xlarge-icon-button-xlarge-shape-pressed-morph,  1rem);    }
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-icon-btn {
+    transition: none;
+  }
+}

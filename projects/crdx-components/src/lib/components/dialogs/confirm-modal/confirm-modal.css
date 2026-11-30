@@ -110,6 +110,7 @@
 /* ── Body template ───────────────────────────────────────────────────── */
 
 .confirm-modal__body {
+  box-sizing: border-box;
   padding: 0 1.5rem;
   width: 100%;
   overflow-y: auto;
@@ -122,6 +123,7 @@
 
 
 .confirm-modal__actions {
+  box-sizing: border-box;
   display: flex;
   flex-direction: row;
   align-items: center;

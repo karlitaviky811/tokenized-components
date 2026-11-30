@@ -22,7 +22,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatRippleModule, ErrorStateMatcher } from '@angular/material/core';
 import { MatSelect, MatSelectTrigger, MatOption, MatSelectChange } from '@angular/material/select';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { LibCheckboxComponent } from '../checkbox/checkbox';
+import { LibCheckboxComponent } from 'crdx-components/checkbox';
 
 export interface LibSelectOption<T = string> {
   value: T;

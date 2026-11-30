@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { MatIconButton } from '@angular/material/button';
 
@@ -54,6 +54,15 @@ export class LibIconButtonComponent {
   private pressStartedAt = 0;
   private releaseTimer: ReturnType<typeof setTimeout> | null = null;
 
+  constructor() {
+    inject(DestroyRef).onDestroy(() => {
+      if (this.releaseTimer !== null) {
+        clearTimeout(this.releaseTimer);
+        this.releaseTimer = null;
+      }
+    });
+  }
+
   onPressStart(): void {
     if (this.disabled()) return;
     if (this.releaseTimer !== null) {
@@ -86,6 +95,10 @@ export class LibIconButtonComponent {
     const elapsed = Date.now() - this.pressStartedAt;
     const remaining = LibIconButtonComponent.MIN_PRESSED_MS - elapsed;
     if (remaining <= 0) {
+      if (this.releaseTimer !== null) {
+        clearTimeout(this.releaseTimer);
+        this.releaseTimer = null;
+      }
       this.isPressed.set(false);
       return;
     }

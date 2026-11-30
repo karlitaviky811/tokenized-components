@@ -9,9 +9,13 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { MatListModule } from '@angular/material/list';
-import { LibListItemComponent } from '../list-item/list-item';
-import { LibListItemData, LibListItemTrailing, LibListItemDensity } from '../list-item/list-item';
-import { LibDividerComponent } from '../divider/divider';
+import {
+  LibListItemComponent,
+  LibListItemData,
+  LibListItemDensity,
+  LibListItemTrailing,
+} from 'crdx-components/list-item';
+import { LibDividerComponent } from 'crdx-components/divider';
 
 @Component({
   selector: 'lib-list',

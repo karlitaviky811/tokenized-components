@@ -10,7 +10,7 @@ import {
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { LibBadgeComponent, LibBadgeSize } from '../badge/badge';
+import { LibBadgeComponent, LibBadgeSize } from 'crdx-components/badge';
 
 export type LibButtonSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 
@@ -40,7 +40,7 @@ export type LibButtonBadgeMode = 'overlay' | 'inline';
 export class LibButtonComponent {
   size = input<LibButtonSize>('medium');
   disabled = input(false);
-  type = input<'button' | 'submit' | 'reset'>('button');
+  type = input<'button' | 'submit' | 'reset'>('submit');
   fullWidth = input(false);
   variant = input<LibButtonVariant>('filled');
   shape = input<LibButtonShape>('round');
@@ -53,7 +53,7 @@ export class LibButtonComponent {
   labelClass = input<string>('');
   pressed = input<boolean>(false);
   debugPadding = input<boolean>(false);
-  badgeCount = input<number | string>(0);
+  badgeCount = input<number>(0);
   badgeVisible = input<boolean>(false);
   badgePosition = input<LibButtonBadgePosition>('top-right');
   badgeSize = input<LibBadgeSize>('small');
@@ -126,7 +126,7 @@ export class LibButtonComponent {
 
   onKeyDown(event: KeyboardEvent): void {
     if (this.disabled()) return;
-    if (event.code === 'Space' || event.code === 'Enter') this.onPressStart();
+    if (event.code === 'Space') this.onPressStart();
   }
 
   onKeyUp(): void {

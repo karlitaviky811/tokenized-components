@@ -118,6 +118,7 @@ html {
 }
 
 .mat-mdc-paginator {
+  box-sizing: border-box;
   background-color: var(--color-pallete-scheme-surface-surface, #F7FAFC);
   border-radius: 0 0 0.25rem 0.25rem;
   border-top: none;
@@ -131,6 +132,7 @@ html {
 }
 
 .mat-mdc-paginator-container {
+  box-sizing: border-box;
   display: flex;
   width: 100%;
   height: 3.625rem;

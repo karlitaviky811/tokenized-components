@@ -8,6 +8,12 @@ $crdx-doc-teal:   #00829D;
 $crdx-surface:    #F7FAFC;
 $crdx-border:     #E0E3E5;
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: 'Heebo', sans-serif;
