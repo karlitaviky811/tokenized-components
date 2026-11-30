@@ -9,7 +9,7 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { NgTemplateOutlet } from '@angular/common';
-import { LibCheckboxComponent } from '../checkbox/checkbox';
+import { LibCheckboxComponent } from 'crdx-components/checkbox';
 
 /** Qué se muestra al final (derecha) de cada item.
  *  - 'checkbox': selección (comportamiento histórico).

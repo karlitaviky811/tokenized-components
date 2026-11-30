@@ -6,7 +6,7 @@ import {
   output,
 } from '@angular/core';
 import { NgClass } from '@angular/common';
-import { LibButtonComponent, LibButtonVariant } from '../button/button';
+import { LibButtonComponent, LibButtonVariant } from 'crdx-components/button';
 
 export type LibStackedCardVariant = 'outlined' | 'elevated' | 'filled';
 

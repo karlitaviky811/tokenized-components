@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { LibDividerComponent } from '../../divider/divider';
+import { LibDividerComponent } from 'crdx-components/divider';
 
 @Component({
   selector: 'lib-modal-footer-actions',

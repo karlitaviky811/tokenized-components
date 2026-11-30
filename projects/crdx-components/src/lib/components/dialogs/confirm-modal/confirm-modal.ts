@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, TemplateRef } from '@angula
 import { NgTemplateOutlet } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 
-import { LibButtonComponent } from '../../button/button';
+import { LibButtonComponent } from 'crdx-components/button';
 
 export interface ConfirmModalData {
   title: string;

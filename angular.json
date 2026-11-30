@@ -9,7 +9,7 @@
       "sourceRoot": "projects/crdx-components/src",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "builder": "@angular/build:ng-packagr",
           "options": {
             "project": "projects/crdx-components/ng-package.json"
           },
@@ -57,7 +57,7 @@
       "sourceRoot": "projects/demo/src",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:application",
+          "builder": "@angular/build:application",
           "options": {
             "outputPath": "dist/demo",
             "index": "projects/demo/src/index.html",

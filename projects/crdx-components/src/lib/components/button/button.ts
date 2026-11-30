@@ -10,7 +10,7 @@ import {
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { LibBadgeComponent, LibBadgeSize } from '../badge/badge';
+import { LibBadgeComponent, LibBadgeSize } from 'crdx-components/badge';
 
 export type LibButtonSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 
@@ -35,14 +35,13 @@ export type LibButtonBadgeMode = 'overlay' | 'inline';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.lib-mat-btn-host--full]': 'fullWidth()',
-    '[attr.data-render-id]': 'renderId',
   },
 })
 export class LibButtonComponent {
   size = input<LibButtonSize>('medium');
   disabled = input(false);
   type = input<'button' | 'submit' | 'reset'>('submit');
-  fullWidth = input(true);
+  fullWidth = input(false);
   variant = input<LibButtonVariant>('filled');
   shape = input<LibButtonShape>('round');
   toggle = input(false);
@@ -59,10 +58,6 @@ export class LibButtonComponent {
   badgePosition = input<LibButtonBadgePosition>('top-right');
   badgeSize = input<LibBadgeSize>('small');
   badgeMode = input<LibButtonBadgeMode>('overlay');
-  readonly renderId = Math.random().toString(36).slice(2);
-  readonly prefersReducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
   readonly isPressed = signal(false);
 
   readonly hasInputContent = computed(
@@ -125,7 +120,9 @@ export class LibButtonComponent {
     this.releasePressed();
   }
 
-  onPressCancel(): void {}
+  onPressCancel(): void {
+    this.releasePressed();
+  }
 
   onKeyDown(event: KeyboardEvent): void {
     if (this.disabled()) return;

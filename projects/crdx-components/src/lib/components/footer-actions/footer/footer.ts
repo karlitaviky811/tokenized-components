@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ConfirmModalStore } from '../../dialogs/confirm-modal/confirm-modal.store';
-import { LibButtonComponent } from '../../button/button';
-import { ModalFooterActionsComponent } from '../modal-footer-actions/modal-footer-actions';
-import { SideModalStore } from '../../dialogs/side-modal/side-modal.store';
+import { ConfirmModalStore } from 'crdx-components/confirm-modal';
+import { LibButtonComponent } from 'crdx-components/button';
+import { ModalFooterActionsComponent } from 'crdx-components/modal-footer';
+import { SideModalStore } from 'crdx-components/side-modal';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FooterFlowStore } from './footer-flow.store';
 

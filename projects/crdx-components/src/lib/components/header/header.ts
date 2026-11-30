@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { resolveUiIconResource, UiIconName, UI_ICON_NAMES } from '../../icons/register-icons';
+import { resolveUiIconResource, UiIconName, UI_ICON_NAMES } from 'crdx-components/icons';
 
 export interface HeaderAction {
   icon: string;
